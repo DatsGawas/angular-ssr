@@ -1,0 +1,41 @@
+<form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="p-4 border rounded bg-white" style="max-width:400px;margin:auto;">
+  <h2 class="mb-4">Sign Up</h2>
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input id="name" type="text" class="form-control" formControlName="name">
+    @if (signupForm.get('name')?.touched && signupForm.get('name')?.invalid) {
+      <div class="text-danger">
+        Name is required.
+      </div>
+    }
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input id="email" type="email" class="form-control" formControlName="email">
+    @if (signupForm.get('email')?.touched && signupForm.get('email')?.invalid) {
+      <div class="text-danger">
+        @if (signupForm.get('email')?.errors?.['required']) {
+          <div>Email is required.</div>
+        }
+        @if (signupForm.get('email')?.errors?.['email']) {
+          <div>Invalid email address.</div>
+        }
+      </div>
+    }
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input id="password" type="password" class="form-control" formControlName="password">
+    @if (signupForm.get('password')?.touched && signupForm.get('password')?.invalid) {
+      <div class="text-danger">
+        @if (signupForm.get('password')?.errors?.['required']) {
+          <div>Password is required.</div>
+        }
+        @if (signupForm.get('password')?.errors?.['minlength']) {
+          <div>Password must be at least 6 characters.</div>
+        }
+      </div>
+    }
+  </div>
+  <button type="submit" class="btn btn-primary w-100" [disabled]="signupForm.invalid">Sign Up</button>
+</form>

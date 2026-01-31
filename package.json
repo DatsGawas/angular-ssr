@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:mean-ssr-app": "node dist/mean-ssr-app/server/server.mjs"
+    "build:ssr": "ng build && ng run mean-ssr-app:server",
+    "serve:ssr": "node dist/mean-ssr-app/server/server.mjs"
   },
   "prettier": {
     "printWidth": 100,
@@ -32,7 +33,12 @@
     "@angular/platform-server": "^21.1.0",
     "@angular/router": "^21.1.0",
     "@angular/ssr": "^21.1.2",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.8",
+    "cookie-parser": "^1.4.7",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.5",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

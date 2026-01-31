@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <div class="row g-4">
+    @if (users.length === 0) {
+      <div class="col-12 text-center">
+        <p>No users found.</p>
+      </div>
+    } @else {
+      @for (user of users; track user.id || user.email) {
+        <div class="col-6 col-md-3">
+          <div class="card h-100">
+            <div class="card-body d-flex align-items-center">
+              <img class="rounded-circle me-3" src="{{ user.avatar || 'https://via.placeholder.com/64' }}" alt="{{ user.name }}" width="64" height="64">
+              <div>
+                <h6 class="card-title mb-1">{{ user.name }}</h6>
+                <p class="card-text small mb-0 text-muted">{{ user.email }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<button class="btn btn-primary position-fixed" style="bottom:20px;right:20px;" (click)="loadMoreUsers()">
+  Load More Users
+</button>
